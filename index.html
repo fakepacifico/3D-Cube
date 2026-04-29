@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Voice-Controlled 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="ui-container">
+        <header>
+            <h1>MINECRAFT 3D VIEW</h1>
+            <p>Interactive Transformations</p>
+        </header>
+
+        <div class="mc-panel left-panel">
+            <h2>MANUAL CONTROLS</h2>
+            
+            <div class="control-section">
+                <span class="label">Translate (Move)</span>
+                <div class="slider-row"><label>X</label><input type="range" id="t-x" min="-5" max="5" step="0.1" value="0"></div>
+                <div class="slider-row"><label>Y</label><input type="range" id="t-y" min="-2" max="5" step="0.1" value="0"></div>
+                <div class="slider-row"><label>Z</label><input type="range" id="t-z" min="-5" max="5" step="0.1" value="0"></div>
+            </div>
+
+            <div class="control-section">
+                <span class="label">Scale (Size)</span>
+                <div class="slider-row"><label>X</label><input type="range" id="s-x" min="0.5" max="5" step="0.1" value="1"></div>
+                <div class="slider-row"><label>Y</label><input type="range" id="s-y" min="0.5" max="5" step="0.1" value="1"></div>
+                <div class="slider-row"><label>Z</label><input type="range" id="s-z" min="0.5" max="5" step="0.1" value="1"></div>
+            </div>
+
+            <h2 style="margin-top: 15px;">BLOCK TYPE</h2>
+            <div class="block-selector">
+                <button class="mc-btn" onclick="changeBlock('grass')">Grass</button>
+                <button class="mc-btn" onclick="changeBlock('stone')">Stone</button>
+                <button class="mc-btn" onclick="changeBlock('oak')">Oak Log</button>
+            </div>
+        </div>
+
+        <div class="mc-panel right-panel">
+            <h2>VOICE CONTROL</h2>
+            <button id="btn-mic" class="mc-btn mic-off">Start Listening</button>
+            <div class="transcript-box">
+                <p id="transcript-text">Waiting for voice...</p>
+            </div>
+
+            <div style="margin-top: 10px;">
+                <p style="font-size: 16px; margin-bottom: 5px;">Or type command manually:</p>
+                <input type="text" id="cmd-input" placeholder="e.g., rotate left" style="width: 100%; padding: 8px; font-family: 'VT323', monospace; font-size: 18px; border: 2px solid #555; background: #c6c6c6; color: #111;">
+                <button id="btn-submit-cmd" class="mc-btn" style="width: 100%; margin-top: 5px; font-size: 18px; padding: 4px;">Submit</button>
+            </div>
+            
+            <h2 style="margin-top: 15px;">LIVE DATA</h2>
+            <div class="data-group">
+                <span class="label">Rotation</span>
+                <span id="data-rotation" class="value">X: 0 | Y: 0 | Z: 0</span>
+            </div>
+            <div class="data-group">
+                <span class="label">Translation</span>
+                <span id="data-translation" class="value">X: 0 | Y: 0 | Z: 0</span>
+            </div>
+            <div class="data-group">
+                <span class="label">Scale</span>
+                <span id="data-scale" class="value">X: 1.0 | Y: 1.0 | Z: 1.0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
+
